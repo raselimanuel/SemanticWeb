@@ -141,6 +141,14 @@
       </div>
     </section>
 
+    <div class="notes" style="margin-top: 18px;">
+      <h3>Keterhubungan Komponen Tim</h3>
+      <ul style="margin: 6px 0 0 18px; line-height: 1.55;">
+        <li><strong>Ontologi &amp; Reasoning (Gibran):</strong> seluruh relasi <em>object property</em> di <code>data/kuliner_manado.owl</code>, graf inferensi OWL 2 RL, penandaan <code>core.graph.adalah_inferensi(s, p, o)</code>, serta halaman detail <code>/entitas/&lt;id&gt;</code> saat simpul diklik.</li>
+        <li><strong>Kueri &amp; Visualisasi Graf (Russell &mdash; fitur pilihan):</strong> kueri <code>queries/web/graf_relasi.rq</code>, route <code>/graf</code> (<code>routes/web_graf.py</code>), dan skrip <code>static/web/graf.js</code> (vis-network) yang membedakan tepi eksplisit vs inferensi serta menyediakan tombol tampilkan/sembunyikan inferensi.</li>
+      </ul>
+    </div>
+
     {{ m.kotak_kueri(hasil, judul="SPARQL yang dijalankan untuk membangun graf") }}
   {% endif %}
 {% endblock %}

@@ -1,0 +1,58 @@
+{# Halaman hasil resep, bahan, dan teknik masak ringkas (pemilik: Russell). #}
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block judul %}{{ judul }} &middot; {{ APP_TITLE }}{% endblock %}
+
+{% block isi %}
+  <h1>{{ judul }}</h1>
+  {% if keterangan %}<p class="subtitle">{{ keterangan }}</p>{% endif %}
+
+  <div class="info-box"{% if hasil.inferensi %} style="border-left-color: var(--inf); background: var(--inf-bg);"{% endif %}>
+    <strong>{{ ringkas_judul }}:</strong> {{ ringkas_isi }}
+    {% if tautan_banding %}
+      <br><a href="{{ tautan_banding.url }}">{{ tautan_banding.label }}</a>
+    {% endif %}
+  </div>
+
+  <p class="muted">
+    Dijalankan pada graf <strong>{{ 'dengan' if hasil.inferensi else 'tanpa' }}</strong> reasoning OWL 2 RL.
+  </p>
+
+  {% if baris_berstatus %}
+    <table class="tabel">
+      <thead>
+        <tr>
+          <th>{{ label_kolom }}</th>
+          <th style="width: 100px; text-align: right;">Asal fakta</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in baris_berstatus %}
+          <tr{% if b.inferensi %} class="row-inf"{% endif %}>
+            <td>{{ m.nilai(b.nilai) }}</td>
+            <td style="text-align: right;">{{ m.lencana(b.inferensi) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">
+      {{ baris_berstatus | length }} baris{% if jml_inferensi %} ({{ jml_inferensi }} hasil inferensi){% endif %}
+    </p>
+  {% else %}
+    <p class="empty">Tidak ada hasil.</p>
+  {% endif %}
+
+  {% if integrasi %}
+    <div class="notes" style="margin-top: 16px;">
+      <h3>Keterhubungan Komponen Tim</h3>
+      <ul style="margin: 6px 0 0 18px; line-height: 1.55;">
+        {% for item in integrasi %}
+          <li><strong>{{ item.peran }}:</strong> {{ item.ket }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {{ m.kotak_kueri(hasil) }}
+{% endblock %}

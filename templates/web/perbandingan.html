@@ -175,6 +175,15 @@
       </section>
     </div>
 
+    <div class="notes" style="margin-top: 18px;">
+      <h3>Keterhubungan Komponen Tim</h3>
+      <ul style="margin: 6px 0 0 18px; line-height: 1.55;">
+        <li><strong>Ontologi &amp; Inti (Gibran):</strong> graf asli vs graf inferensi OWL 2 RL (<code>core/graph.py</code>), fungsi <code>core.sparql.bandingkan()</code>, dan validasi input <code>core/helpers.py</code>.</li>
+        <li><strong>Kueri SPARQL (Aldias):</strong> 6 kueri kompetensi (<code>CQ1</code>, <code>CQ2</code>, <code>CQ3</code>, <code>CQ4</code>, <code>CQ7</code>, <code>CQ8</code>) di <code>queries/cq/</code> yang dijalankan pada kedua graf.</li>
+        <li><strong>Antarmuka Web (Russell):</strong> route <code>/perbandingan</code> (<code>routes/web_perbandingan.py</code>) yang menyusun tabel dua kolom, menyorot baris <code>hanya_inferensi</code>, dan menjelaskan aksioma penyebabnya.</li>
+      </ul>
+    </div>
+
     {{ m.kotak_kueri(cmp.dengan, judul="SPARQL yang dijalankan (pada graf tanpa & dengan reasoning)") }}
   {% endif %}
 {% endblock %}

@@ -121,6 +121,15 @@
       </p>
     {% endif %}
 
+    <div class="notes" style="margin-top: 18px;">
+      <h3>Keterhubungan Komponen Tim</h3>
+      <ul style="margin: 6px 0 0 18px; line-height: 1.55;">
+        <li><strong>Ontologi &amp; Inti (Gibran):</strong> atribut numerik <code>tingkatPedas</code> &amp; <code>hargaPerkiraan</code> di <code>data/kuliner_manado.owl</code> serta eksekusi aman <code>prepareQuery + initBindings</code> di <code>core/sparql.py</code>.</li>
+        <li><strong>Kueri SPARQL (Aldias):</strong> kueri CQ6 (<code>queries/cq/cq06_cari_resep.rq</code>) dengan klausa <code>FILTER</code> numerik.</li>
+        <li><strong>Antarmuka Web (Russell):</strong> route <code>/cari</code> (<code>routes/web_cari.py</code>) yang menyediakan form filter pedas/harga, validasi angka, dan tabel hasil berformat Rupiah.</li>
+      </ul>
+    </div>
+
     {{ m.kotak_kueri(hasil) }}
   {% endif %}
 {% endblock %}
